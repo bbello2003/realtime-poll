@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -18,7 +18,7 @@ type Poll = {
   options: PollOption[];
 };
 
-export default function PollPage() {
+function PollContent() {
   const params = useParams<{ id: string }>();
   const pollId = params.id;
 
@@ -386,5 +386,19 @@ export default function PollPage() {
 
       </div>
     </main>
+  );
+}
+
+export default function PollPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-500">
+          Loading poll...
+        </main>
+      }
+    >
+      <PollContent />
+    </Suspense>
   );
 }
